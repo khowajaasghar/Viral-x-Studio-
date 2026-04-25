@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>VIRALX — AI Content Studio | Scripts · Captions · Videos</title>
+<meta name="description" content="The #1 free AI content studio. Generate viral scripts, captions, video prompts and hashtags for YouTube, TikTok & Instagram in seconds."/>
+<link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --black:#000000;
+  --white:#ffffff;
+  --accent:#C8FF00;
+  --accent2:#00FFD1;
+  --red:#FF3333;
+  --gray:#111111;
+  --gray2:#1a1a1a;
+  --gray3:#2a2a2a;
+  --muted:#666666;
+  --text:#e8e8e8;
+  --border:#222222;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--black);
+  color:var(--text);
+  font-family:'Cabinet Grotesk',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* CUSTOM CURSOR */
+.cursor{
+  width:8px;height:8px;
+  background:var(--accent);
+  border-radius:50%;
+  position:fixed;top:0;left:0;
+  pointer-events:none;z-index:9999;
+  transition:transform 0.1s;
+  mix-blend-mode:difference;
+}
+.cursor-ring{
+  width:32px;height:32px;
+  border:1px solid var(--accent);
+  border-radius:50%;
+  position:fixed;top:0;left:0;
+  pointer-events:none;z-index:9998;
+  transition:all 0.15s ease;
+  mix-blend-mode:difference;
+  opacity:0.5;
+}
+
+/* NOISE */
+body::before{
+  content:'';position:fixed;inset:0;
+  opacity:0.03;pointer-events:none;z-index:1;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:0 32px;height:64px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  background:#000000ee;
+  backdrop-filter:blur(20px);
+}
+.nav-logo{
+  font-family:'Cabinet Grotesk',sans-serif;
+  font-weight:900;font-size:22px;
+  letter-spacing:-1px;
+  color:var(--white);
+  display:flex;align-items:center;gap:6px;
+}
+.nav-logo span{
+  background:var(--accent);color:#000;
+  padding:1px 6px;border-radius:3px;
+  font-size:10px;letter-spacing:2px;font-weight:700;
+}
+.nav-links{display:flex;gap:32px;align-items:center}
+.nav-link{
+  font-size:12px;letter-spacing:1px;color:var(--muted);
+  text-decoration:none;transition:color 0.2s;
+  text-transform:uppercase;
+}
+.nav-link:hover{color:var(--accent)}
+.nav-cta{
+  background:var(--accent);color:#000;
+  border:none;border-radius:4px;
+  padding:8px 18px;font-size:11px;
+  font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;cursor:none;
+  font-family:'Cabinet Grotesk',sans-serif;
+  transition:all 0.2s;
+}
+.nav-cta:hover{background:var(--accent2)}
+@media(max-width:600px){.nav-links{display:none}}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:100px 24px 60px;
+  position:relative;z-index:2;
+  overflow:hidden;
+}
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(var(--border) 1px,transparent 1px),
+    linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:80px 80px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  opacity:0.3;
+}
+.hero-accent-line{
+  position:absolute;top:0;left:50%;
+  width:1px;height:100%;
+  background:linear-gradient(to bottom,transparent,var(--accent)30,transparent);
+  transform:translateX(-50%);
+}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  border:1px solid var(--border);border-radius:2px;
+  padding:8px 16px;
+  font-size:10px;letter-spacing:4px;color:var(--muted);
+  text-transform:uppercase;margin-bottom:32px;
+}
+.eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+.hero-title{
+  font-family:'Cabinet Grotesk',sans-serif;
+  font-weight:900;
+  font-size:clamp(52px,13vw,130px);
+  line-height:0.9;
+  letter-spacing:-4px;
+  margin-bottom:8px;
+  color:var(--white);
+}
+.hero-title .italic{
+  font-family:'Instrument Serif',serif;
+  font-style:italic;
+  font-weight:400;
+  color:var(--accent);
+  letter-spacing:-2px;
+}
+.hero-subtitle{
+  font-size:clamp(14px,2.5vw,18px);
+  color:var(--muted);
+  max-width:500px;
+  margin:24px auto 40px;
+  line-height:1.7;
+  font-weight:400;
+}
+
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:64px}
+.btn-main{
+  background:var(--accent);color:#000;
+  border:none;border-radius:3px;
+  padding:14px 28px;font-size:12px;
+  font-weight:800;letter-spacing:2px;
+  text-transform:uppercase;cursor:none;
+  font-family:'Cabinet Grotesk',sans-serif;
+  transition:all 0.2s;
+}
+.btn-main:hover{background:var(--accent2);transform:translateY(-2px)}
+.btn-ghost{
+  background:transparent;
+  border:1px solid var(--border);border-radius:3px;
+  padding:14px 28px;font-size:12px;
+  font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;cursor:none;
+  color:var(--muted);
+  font-family:'Cabinet Grotesk',sans-serif;
+  transition:all 0.2s;
+}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+/* TICKER */
+.ticker{
+  width:100%;overflow:hidden;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:12px 0;margin-bottom:0;
+  position:relative;z-index:2;
+}
+.ticker-inner{
+  display:flex;gap:0;
+  animation:tickerScroll 20s linear infinite;
+  white-space:nowrap;
+}
+.ticker-item{
+  display:flex;align-items:center;gap:16px;
+  padding:0 32px;
+  font-size:11px;letter-spacing:3px;color:var(--muted);
+  text-transform:uppercase;flex-shrink:0;
+}
+.ticker-dot{color:var(--accent);font-size:18px}
+@keyframes tickerScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* TOOLS SECTION */
+.section{padding:80px 24px;max-width:1000px;margin:0 auto;position:relative;z-index:2}
+.section-eyebrow{
+  font-size:10px;letter-spacing:4px;color:var(--accent);
+  text-transform:uppercase;margin-bottom:12px;
+}
+.section-title{
+  font-family:'Cabinet Grotesk',sans-serif;
+  font-weight:900;
+  font-size:clamp(32px,6vw,64px);
+  letter-spacing:-2px;
+  color:var(--white);
+  line-height:1;
+  margin-bottom:48px;
+}
+.section-title .italic{
+  font-family:'Instrument Serif',serif;
+  font-style:italic;font-weight:400;
+  color:var(--accent);
+}
+
+/* TAB NAV */
+.tool-tabs{
+  display:flex;gap:0;
+  border:1px solid var(--border);
+  border-radius:4px;overflow:hidden;
+  margin-bottom:32px;
+}
+.tool-tab{
+  flex:1;padding:14px 8px;
+  text-align:center;font-size:11px;
+  letter-spacing:2px;text-transform:uppercase;
+  cursor:none;transition:all 0.2s;
+  color:var(--muted);
+  border-right:1px solid var(--border);
+  font-family:'Cabinet Grotesk',sans-serif;
+  font-weight:700;
+}
+.tool-tab:last-child{border-right:none}
+.tool-tab.active{background:var(--accent);color:#000}
+.tool-tab:hover:not(.active){background:var(--gray2);color:var(--text)}
+
+/* PANELS */
+.panel{display:none}
+.panel.active{display:block;animation:panelIn 0.3s ease}
+@keyframes panelIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* FORM ELEMENTS */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:520px){.form-grid{grid-template-columns:1fr}}
+.form-group{margin-bottom:16px}
+.label{
+  display:block;font-size:10px;letter-spacing:3px;
+  text-transform:uppercase;color:var(--muted);margin-bottom:8px;
+  font-weight:700;
+}
+.input,.select,.textarea{
+  width:100%;background:var(--gray);
+  border:1px solid var(--border);border-radius:3px;
+  padding:12px 16px;color:var(--text);
+  font-size:13px;font-family:'Cabinet Grotesk',sans-serif;
+  outline:none;transition:all 0.2s;appearance:none;
+}
+.input:focus,.select:focus,.textarea:focus{
+  border-color:var(--accent);background:var(--gray2);
+}
+.textarea{min-height:90px;resize:vertical;line-height:1.6}
+
+/* CHIP SELECTOR */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{
+  background:var(--gray);border:1px solid var(--border);
+  border-radius:2px;padding:7px 14px;
+  font-size:11px;color:var(--muted);letter-spacing:1px;
+  cursor:none;transition:all 0.2s;
+  font-family:'Cabinet Grotesk',sans-serif;font-weight:600;
+}
+.chip:hover,.chip.active{
+  background:var(--accent);color:#000;border-color:var(--accent);
+}
+
+/* GENERATE BTN */
+.gen-btn{
+  width:100%;
+  background:var(--accent);color:#000;
+  border:none;border-radius:3px;
+  padding:16px;font-size:12px;
+  font-weight:800;letter-spacing:3px;
+  text-transform:uppercase;cursor:none;
+  font-family:'Cabinet Grotesk',sans-serif;
+  transition:all 0.25s;
+  position:relative;overflow:hidden;
+}
+.gen-btn:hover{background:var(--accent2);transform:translateY(-1px)}
+.gen-btn:active{transform:translateY(1px)}
+
+/* LOADING */
+.loading{display:none;padding:40px;text-align:center}
+.loading.show{display:block}
+.load-bar{
+  height:2px;background:var(--gray3);
+  border-radius:1px;overflow:hidden;margin-bottom:16px;
+}
+.load-fill{
+  height:100%;background:var(--accent);
+  animation:loadFill 1.8s ease-in-out infinite;
+}
+@keyframes loadFill{0%{width:0%;transform:translateX(0)}50%{width:60%}100%{width:100%;transform:translateX(100%)}}
+.load-label{font-size:10px;letter-spacing:4px;color:var(--muted);text-transform:uppercase}
+
+/* RESULTS */
+.results{display:none}
+.results.show{display:block;animation:panelIn 0.3s ease}
+
+.result-card{
+  background:var(--gray);
+  border:1px solid var(--border);
+  border-radius:4px;padding:20px;
+  margin-bottom:12px;
+  transition:border-color 0.2s;
+  position:relative;
+}
+.result-card:hover{border-color:var(--gray3)}
+.result-card::before{
+  content:'';position:absolute;
+  left:0;top:0;bottom:0;width:2px;
+  background:var(--accent);border-radius:2px 0 0 2px;
+  opacity:0;transition:opacity 0.2s;
+}
+.result-card:hover::before{opacity:1}
+
+.result-tag{
+  font-size:9px;letter-spacing:3px;color:var(--accent);
+  text-transform:uppercase;margin-bottom:10px;font-weight:700;
+}
+.result-text{
+  font-size:13px;line-height:1.8;color:var(--text);
+  white-space:pre-wrap;margin-bottom:12px;
+}
+.result-hashtags{font-size:12px;color:#4488ff;line-height:1.8;margin-bottom:12px}
+.result-actions{display:flex;gap:8px}
+.copy-btn{
+  background:var(--gray2);border:1px solid var(--border);
+  border-radius:2px;padding:6px 14px;
+  font-size:10px;color:var(--muted);letter-spacing:1px;
+  text-transform:uppercase;cursor:none;
+  font-family:'Cabinet Grotesk',sans-serif;font-weight:700;
+  transition:all 0.2s;
+}
+.copy-btn:hover{border-color:var(--accent);color:var(--accent)}
+.copy-btn.done{border-color:#00FFD1;color:#00FFD1}
+
+/* VIDEO TOOLS */
+.video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.video-card{
+  background:var(--gray);border:1px solid var(--border);
+  border-radius:4px;padding:20px;
+  text-decoration:none;color:inherit;
+  display:block;transition:all 0.25s;
+  position:relative;overflow:hidden;
+}
+.video-card::after{
+  content:'→';
+  position:absolute;right:16px;top:50%;transform:translateY(-50%);
+  color:var(--accent);opacity:0;transition:all 0.2s;font-size:18px;
+}
+.video-card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.video-card:hover::after{opacity:1;right:12px}
+.vc-icon{font-size:28px;margin-bottom:12px}
+.vc-name{font-weight:800;font-size:16px;letter-spacing:-0.5px;margin-bottom:6px;color:var(--white)}
+.vc-desc{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+.vc-badge{
+  font-size:9px;letter-spacing:2px;text-transform:uppercase;
+  padding:3px 10px;border-radius:2px;font-weight:700;
+}
+.free{background:#00FFD120;color:#00FFD1}
+.freemium{background:#C8FF0020;color:#C8FF00}
+.paid{background:#ffffff10;color:#888}
+
+/* STATS BAR */
+.stats-bar{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--border);border-radius:4px;
+  overflow:hidden;margin-bottom:60px;
+}
+.stat{
+  padding:24px 16px;text-align:center;
+  border-right:1px solid var(--border);
+}
+.stat:last-child{border-right:none}
+.stat-n{
+  font-family:'Cabinet Grotesk',sans-serif;
+  font-weight:900;font-size:32px;letter-spacing:-2px;
+  color:var(--accent);
+}
+.stat-l{font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-top:4px}
+
+/* FEATURES */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:4px;overflow:hidden;margin-bottom:60px}
+.feat{background:var(--black);padding:24px;transition:background 0.2s}
+.feat:hover{background:var(--gray)}
+.feat-icon{font-size:24px;margin-bottom:12px}
+.feat-title{font-weight:800;font-size:14px;margin-bottom:6px;color:var(--white)}
+.feat-desc{font-size:12px;color:var(--muted);line-height:1.6}
+
+/* HOW TO */
+.steps-list{display:flex;flex-direction:column;gap:0}
+.step-item{
+  display:flex;gap:24px;padding:24px 0;
+  border-bottom:1px solid var(--border);
+  align-items:flex-start;
+}
+.step-item:last-child{border-bottom:none}
+.step-n{
+  font-family:'Cabinet Grotesk',sans-serif;
+  font-weight:900;font-size:40px;letter-spacing:-3px;
+  color:var(--border);line-height:1;flex-shrink:0;width:48px;
+  transition:color 0.2s;
+}
+.step-item:hover .step-n{color:var(--accent)}
+.step-body h3{font-weight:800;font-size:16px;margin-bottom:6px;color:var(--white)}
+.step-body p{font-size:13px;color:var(--muted);line-height:1.7}
+
+/* FOOTER */
+footer{
+  border-top:1px solid var(--border);
+  padding:48px 24px;
+  position:relative;z-index:2;
+  max-width:1000px;margin:0 auto;
+}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:32px;margin-bottom:40px}
+.footer-brand{max-width:300px}
+.footer-logo{
+  font-family:'Cabinet Grotesk',sans-serif;
+  font-weight:900;font-size:28px;letter-spacing:-2px;
+  color:var(--white);margin-bottom:8px;
+}
+.footer-logo span{
+  background:var(--accent);color:#000;
+  padding:1px 6px;border-radius:2px;
+  font-size:10px;letter-spacing:2px;font-weight:700;
+}
+.footer-desc{font-size:12px;color:var(--muted);line-height:1.7}
+.footer-links h4{font-size:10px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:12px;font-weight:700}
+.footer-links a{display:block;font-size:13px;color:var(--muted);text-decoration:none;margin-bottom:8px;transition:color 0.2s}
+.footer-links a:hover{color:var(--accent)}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+  padding-top:24px;border-top:1px solid var(--border);
+  font-size:11px;color:var(--muted);
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">VIRALX <span>AI STUDIO</span></div>
+  <div class="nav-links">
+    <a href="#tools" class="nav-link">Tools</a>
+    <a href="#howto" class="nav-link">How It Works</a>
+    <button class="nav-cta" onclick="document.getElementById('tools').scrollIntoView({behavior:'smooth'})">Start Free</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-accent-line"></div>
+
+  <div class="eyebrow"><span class="eyebrow-dot"></span> The #1 Free AI Content Studio</div>
+
+  <h1 class="hero-title">
+    CREATE.<br/>
+    <span class="italic">Go Viral.</span><br/>
+    REPEAT.
+  </h1>
+
+  <p class="hero-subtitle">Scripts. Captions. Video prompts. Hashtags. Everything you need to dominate YouTube, TikTok & Instagram — completely free.</p>
+
+  <div class="hero-btns">
+    <button class="btn-main" onclick="document.getElementById('tools').scrollIntoView({behavior:'smooth'})">Launch Studio →</button>
+    <button class="btn-ghost" onclick="document.getElementById('howto').scrollIntoView({behavior:'smooth'})">See How It Works</button>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <div class="ticker-item"><span class="ticker-dot">◆</span> Viral Script Generator</div>
+    <div class="ticker-item"><span class="ticker-dot">◆</span> Caption Generator</div>
+    <div class="ticker-item"><span class="ticker-dot">◆</span> AI Video Tools</div>
+    <div class="ticker-item"><span class="ticker-dot">◆</span> Hashtag Generator</div>
+    <div class="ticker-item"><span class="ticker-dot">◆</span> Voiceover Scripts</div>
+    <div class="ticker-item"><span class="ticker-dot">◆</span> Thumbnail Ideas</div>
+    <div class="ticker-item"><span class="ticker-dot">◆</span> 100% Free Forever</div>
+    <div class="ticker-item"><span class="ticker-dot">◆</span> No Signup Needed</div>
+    <!-- duplicate for seamless loop -->
+    <div class="ticker-item"><span class="ticker-dot">◆</span> Viral Script Generator</div>
+    <div class="ticker-item"><span class="ticker-dot">◆</span> Caption Generator</div>
+    <div class="ticker-item"><span class="ticker-dot">◆</span> AI Video Tools</div>
+    <div class="ticker-item"><span class="ticker-dot">◆</span> Hashtag Generator</div>
+    <div class="ticker-item"><span class="ticker-dot">◆</span> Voiceover Scripts</div>
+    <div class="ticker-item"><span class="ticker-dot">◆</span> Thumbnail Ideas</div>
+    <div class="ticker-item"><span class="ticker-dot">◆</span> 100% Free Forever</div>
+    <div class="ticker-item"><span class="ticker-dot">◆</span> No Signup Needed</div>
+  </div>
+</div>
+
+<!-- MAIN SECTION -->
+<div class="section" id="tools">
+  <div class="section-eyebrow">The Studio</div>
+  <h2 class="section-title">All Your Tools.<br/><span class="italic">One Place.</span></h2>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-n">6</div><div class="stat-l">Tools</div></div>
+    <div class="stat"><div class="stat-n">10+</div><div class="stat-l">Outputs</div></div>
+    <div class="stat"><div class="stat-n">0</div><div class="stat-l">Signup</div></div>
+    <div class="stat"><div class="stat-n">∞</div><div class="stat-l">Free Uses</div></div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tool-tabs">
+    <div class="tool-tab active" onclick="switchTool('script')">📝 Script</div>
+    <div class="tool-tab" onclick="switchTool('caption')">✨ Caption</div>
+    <div class="tool-tab" onclick="switchTool('hashtag')">＃ Hashtags</div>
+    <div class="tool-tab" onclick="switchTool('video')">🎬 Video AI</div>
+    <div class="tool-tab" onclick="switchTool('thumb')">🖼️ Thumbnail</div>
+  </div>
+
+  <!-- ══ SCRIPT PANEL ══ -->
+  <div class="panel active" id="panel-script">
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="label">Platform</label>
+        <select class="select" id="s-platform">
+          <option>YouTube (Long)</option>
+          <option>YouTube Shorts</option>
+          <option>TikTok</option>
+          <option>Instagram Reels</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="label">Niche</label>
+        <select class="select" id="s-niche">
+          <option>Motivation</option>
+          <option>Horror Story</option>
+          <option>Finance & Money</option>
+          <option>AI & Technology</option>
+          <option>Health & Fitness</option>
+          <option>True Crime</option>
+          <option>Relationship</option>
+          <option>Shocking Facts</option>
+          <option>Dark History</option>
+          <option>Mindset</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="label">Video Style</label>
+      <div class="chips" id="styleChips">
+        <div class="chip active" onclick="selectChip(this,'styleChips')">Faceless</div>
+        <div class="chip" onclick="selectChip(this,'styleChips')">Talking Head</div>
+        <div class="chip" onclick="selectChip(this,'styleChips')">Text on Screen</div>
+        <div class="chip" onclick="selectChip(this,'styleChips')">AI Visuals</div>
+        <div class="chip" onclick="selectChip(this,'styleChips')">Documentary</div>
+      </div>
+    </div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="label">Duration</label>
+        <select class="select" id="s-dur">
+          <option>30 seconds</option>
+          <option>60 seconds</option>
+          <option>3-5 minutes</option>
+          <option>8-12 minutes</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="label">Topic (Optional)</label>
+        <input class="input" id="s-topic" placeholder="e.g. dark truth about success"/>
+      </div>
+    </div>
+    <button class="gen-btn" onclick="generateScript()">⚡ Generate Full Script</button>
+    <div class="loading" id="s-loading"><div class="load-bar"><div class="load-fill"></div></div><div class="load-label">Building your viral script...</div></div>
+    <div class="results" id="s-results"></div>
+  </div>
+
+  <!-- ══ CAPTION PANEL ══ -->
+  <div class="panel" id="panel-caption">
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="label">Post Topic</label>
+        <input class="input" id="c-topic" placeholder="e.g. sunrise gym session, new recipe..."/>
+      </div>
+      <div class="form-group">
+        <label class="label">Platform</label>
+        <select class="select" id="c-platform">
+          <option>Instagram</option>
+          <option>TikTok</option>
+          <option>YouTube</option>
+          <option>Twitter/X</option>
+          <option>Facebook</option>
+          <option>LinkedIn</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="label">Caption Vibe</label>
+      <div class="chips" id="vibeChips">
+        <div class="chip active" onclick="selectChip(this,'vibeChips')">🔥 Viral</div>
+        <div class="chip" onclick="selectChip(this,'vibeChips')">😂 Funny</div>
+        <div class="chip" onclick="selectChip(this,'vibeChips')">💪 Motivational</div>
+        <div class="chip" onclick="selectChip(this,'vibeChips')">🥺 Emotional</div>
+        <div class="chip" onclick="selectChip(this,'vibeChips')">😎 Savage</div>
+        <div class="chip" onclick="selectChip(this,'vibeChips')">🌸 Aesthetic</div>
+        <div class="chip" onclick="selectChip(this,'vibeChips')">🇵🇰 Urdu Mix</div>
+      </div>
+    </div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="label">Niche</label>
+        <select class="select" id="c-niche">
+          <option>Lifestyle</option>
+          <option>Fitness</option>
+          <option>Food</option>
+          <option>Travel</option>
+          <option>Fashion</option>
+          <option>Business</option>
+          <option>Comedy</option>
+          <option>Pakistan/Desi</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="label">Length</label>
+        <select class="select" id="c-length">
+          <option>Short (1-2 lines)</option>
+          <option>Medium (3-5 lines)</option>
+          <option>Long (story style)</option>
+        </select>
+      </div>
+    </div>
+    <button class="gen-btn" onclick="generateCaptions()">✨ Generate Captions</button>
+    <div class="loading" id="c-loading"><div class="load-bar"><div class="load-fill"></div></div><div class="load-label">Crafting your captions...</div></div>
+    <div class="results" id="c-results"></div>
+  </div>
+
+  <!-- ══ HASHTAG PANEL ══ -->
+  <div class="panel" id="panel-hashtag">
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="label">Your Topic</label>
+        <input class="input" id="h-topic" placeholder="e.g. motivation, gym, food, travel..."/>
+      </div>
+      <div class="form-group">
+        <label class="label">Platform</label>
+        <select class="select" id="h-platform">
+          <option>Instagram</option>
+          <option>TikTok</option>
+          <option>YouTube</option>
+          <option>Twitter/X</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="label">Hashtag Strategy</label>
+      <div class="chips" id="hashChips">
+        <div class="chip active" onclick="selectChip(this,'hashChips')">Viral Mix</div>
+        <div class="chip" onclick="selectChip(this,'hashChips')">Niche Only</div>
+        <div class="chip" onclick="selectChip(this,'hashChips')">Pakistan Focus</div>
+        <div class="chip" onclick="selectChip(this,'hashChips')">Small Creator</div>
+        <div class="chip" onclick="selectChip(this,'hashChips')">Maximum Reach</div>
+      </div>
+    </div>
+    <button class="gen-btn" onclick="generateHashtags()">＃ Generate Hashtags</button>
+    <div class="loading" id="h-loading"><div class="load-bar"><div class="load-fill"></div></div><div class="load-label">Finding best hashtags...</div></div>
+    <div class="results" id="h-results"></div>
+  </div>
+
+  <!-- ══ VIDEO AI PANEL ══ -->
+  <div class="panel" id="panel-video">
+    <p style="font-size:13px;color:var(--muted);margin-bottom:24px;line-height:1.8">Generate your script above → then use these FREE AI tools to create your actual video. Each tool is carefully selected for the best results.</p>
+    <div class="video-grid">
+      <a href="https://invideo.io" target="_blank" class="video-card">
+        <div class="vc-icon">🎬</div>
+        <div class="vc-name">InVideo AI</div>
+        <div class="vc-desc">Paste script → full video with voiceover & visuals automatically generated.</div>
+        <span class="vc-badge freemium">Freemium</span>
+      </a>
+      <a href="https://pika.art" target="_blank" class="video-card">
+        <div class="vc-icon">✨</div>
+        <div class="vc-name">Pika Labs</div>
+        <div class="vc-desc">Generate stunning AI video clips from text prompts for B-roll.</div>
+        <span class="vc-badge free">Free</span>
+      </a>
+      <a href="https://runwayml.com" target="_blank" class="video-card">
+        <div class="vc-icon">🚀</div>
+        <div class="vc-name">Runway ML</div>
+        <div class="vc-desc">Professional text-to-video and image-to-video AI generation.</div>
+        <span class="vc-badge freemium">Freemium</span>
+      </a>
+      <a href="https://elevenlabs.io" target="_blank" class="video-card">
+        <div class="vc-icon">🎙️</div>
+        <div class="vc-name">ElevenLabs</div>
+        <div class="vc-desc">Best AI voiceover. Realistic human voices from your script.</div>
+        <span class="vc-badge freemium">Freemium</span>
+      </a>
+      <a href="https://www.capcut.com" target="_blank" class="video-card">
+        <div class="vc-icon">✂️</div>
+        <div class="vc-name">CapCut</div>
+        <div class="vc-desc">Free editor with AI captions, effects & auto voiceover built in.</div>
+        <span class="vc-badge free">Free</span>
+      </a>
+      <a href="https://app.heygen.com" target="_blank" class="video-card">
+        <div class="vc-icon">👤</div>
+        <div class="vc-name">HeyGen</div>
+        <div class="vc-desc">AI avatar videos. Perfect for faceless channels with human presenter.</div>
+        <span class="vc-badge freemium">Freemium</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ══ THUMBNAIL PANEL ══ -->
+  <div class="panel" id="panel-thumb">
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="label">Video Title</label>
+        <input class="input" id="t-title" placeholder="e.g. The dark truth about social media"/>
+      </div>
+      <div class="form-group">
+        <label class="label">Niche</label>
+        <select class="select" id="t-niche">
+          <option>Motivation</option>
+          <option>Horror</option>
+          <option>Finance</option>
+          <option>Technology</option>
+          <option>Health</option>
+          <option>True Crime</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="label">Thumbnail Style</label>
+      <div class="chips" id="thumbChips">
+        <div class="chip active" onclick="selectChip(this,'thumbChips')">Shocked Face</div>
+        <div class="chip" onclick="selectChip(this,'thumbChips')">Bold Text</div>
+        <div class="chip" onclick="selectChip(this,'thumbChips')">Before/After</div>
+        <div class="chip" onclick="selectChip(this,'thumbChips')">Minimalist</div>
+        <div class="chip" onclick="selectChip(this,'thumbChips')">MrBeast Style</div>
+      </div>
+    </div>
+    <button class="gen-btn" onclick="generateThumbnail()">🖼️ Generate Thumbnail Ideas</button>
+    <div class="loading" id="t-loading"><div class="load-bar"><div class="load-fill"></div></div><div class="load-label">Designing your thumbnail...</div></div>
+    <div class="results" id="t-results"></div>
+  </div>
+</div>
+
+<!-- HOW TO -->
+<div class="section" id="howto">
+  <div class="section-eyebrow">The Process</div>
+  <h2 class="section-title">From Zero to<br/><span class="italic">Viral</span> in 5 Steps</h2>
+  <div class="steps-list">
+    <div class="step-item">
+      <div class="step-n">01</div>
+      <div class="step-body"><h3>Generate Your Script</h3><p>Use the Script tool. Pick your niche, platform, style. Get a complete viral script with hook, body, twist and CTA — all optimized for maximum retention.</p></div>
+    </div>
+    <div class="step-item">
+      <div class="step-n">02</div>
+      <div class="step-body"><h3>Create AI Voiceover</h3><p>Copy your script to ElevenLabs.io (free). Choose a realistic voice. Download your MP3 narration in seconds.</p></div>
+    </div>
+    <div class="step-item">
+      <div class="step-n">03</div>
+      <div class="step-body"><h3>Generate Visuals</h3><p>Use Pika.art or Runway ML to create AI video clips from the visual prompts in your script. Zero camera needed.</p></div>
+    </div>
+    <div class="step-item">
+      <div class="step-n">04</div>
+      <div class="step-body"><h3>Edit in CapCut</h3><p>Combine voiceover + visuals in CapCut (free). Add auto captions, music and effects. Export in HD.</p></div>
+    </div>
+    <div class="step-item">
+      <div class="step-n">05</div>
+      <div class="step-body"><h3>Caption, Tag & Publish</h3><p>Use the Caption and Hashtag generators here. Copy → paste → publish. Repeat 3x per week for explosive growth.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div class="section">
+  <div class="section-eyebrow">Why VIRALX</div>
+  <h2 class="section-title">Built for<br/><span class="italic">Creators</span></h2>
+  <div class="features-grid">
+    <div class="feat"><div class="feat-icon">⚡</div><div class="feat-title">Instant Results</div><div class="feat-desc">No waiting. No queues. Generate scripts, captions and hashtags in under 2 seconds.</div></div>
+    <div class="feat"><div class="feat-icon">🆓</div><div class="feat-title">Forever Free</div><div class="feat-desc">No hidden fees. No credit card. No limits. Everything on VIRALX is and will always be free.</div></div>
+    <div class="feat"><div class="feat-icon">🌍</div><div class="feat-title">Multi-Platform</div><div class="feat-desc">Optimized for YouTube, TikTok, Instagram, Twitter, Facebook and LinkedIn.</div></div>
+    <div class="feat"><div class="feat-icon">🇵🇰</div><div class="feat-title">Pakistan Ready</div><div class="feat-desc">Urdu mix captions, Pakistan-focused hashtags and local content strategies built in.</div></div>
+    <div class="feat"><div class="feat-icon">🤖</div><div class="feat-title">AI Powered</div><div class="feat-desc">Every output is crafted using proven viral formulas and AI optimization for maximum reach.</div></div>
+    <div class="feat"><div class="feat-icon">📱</div><div class="feat-title">Mobile First</div><div class="feat-desc">Works perfectly on any phone, tablet or desktop. Create content anywhere, anytime.</div></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">VIRALX <span>AI STUDIO</span></div>
+      <p class="footer-desc">The free all-in-one AI content studio for creators who want to go viral on YouTube, TikTok and Instagram.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Tools</h4>
+      <a href="#tools">Script Generator</a>
+      <a href="#tools">Caption Generator</a>
+      <a href="#tools">Hashtag Generator</a>
+      <a href="#tools">Video AI Tools</a>
+      <a href="#tools">Thumbnail Ideas</a>
+    </div>
+    <div class="footer-links">
+      <h4>Also Try</h4>
+      <a href="https://khowajaasghar.github.io/Viral-Prompt-Generator">🔥 Viral Prompt Generator</a>
+      <a href="https://khowajaasghar.github.io">🏠 Main Site</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 VIRALX. All rights reserved.</span>
+    <span>Made for creators 🔥</span>
+  </div>
+</footer>
+
+<script>
+// CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cursor.style.transform=`translate(${mx-4}px,${my-4}px)`;
+});
+function animRing(){
+  rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;
+  ring.style.transform=`translate(${rx-16}px,${ry-16}px)`;
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('button,a,.chip,.tool-tab,.platform-pill,.video-card,.copy-btn').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.transform+=' scale(1.5)';ring.style.opacity='0.8'});
+  el.addEventListener('mouseleave',()=>{ring.style.opacity='0.5'});
+});
+
+// TABS
+function switchTool(id){
+  document.querySelectorAll('.tool-tab').forEach((t,i)=>{
+    t.classList.toggle('active',['script','caption','hashtag','video','thumb'][i]===id);
+  });
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+}
+
+// CHIPS
+function selectChip(el,groupId){
+  document.getElementById(groupId).querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function getActiveChip(groupId){
+  const a=document.getElementById(groupId).querySelector('.chip.active');
+  return a?a.textContent.trim():'';
+}
+
+// RESULT CARD
+function makeCard(tag,text,hashtags){
+  return `<div class="result-card">
+    <div class="result-tag">${tag}</div>
+    <div class="result-text">${text}</div>
+    ${hashtags?`<div class="result-hashtags">${hashtags}</div>`:''}
+    <div class="result-actions">
+      <button class="copy-btn" onclick="copyText(this,'${encodeURIComponent(text)}')">⎘ Copy</button>
+      ${hashtags?`<button class="copy-btn" onclick="copyText(this,'${encodeURIComponent(text+'\n\n'+hashtags)}')">📋 Copy All</button>`:''}
+    </div>
+  </div>`;
+}
+
+function copyText(btn,encoded){
+  navigator.clipboard.writeText(decodeURIComponent(encoded));
+  btn.textContent='✓ Copied';btn.classList.add('done');
+  setTimeout(()=>{btn.textContent='⎘ Copy';btn.classList.remove('done')},2000);
+}
+
+function showLoading(id){
+  document.getElementById(id+'-loading').classList.add('show');
+  document.getElementById(id+'-results').classList.remove('show');
+}
+function hideLoading(id){
+  document.getElementById(id+'-loading').classList.remove('show');
+  document.getElementById(id+'-results').classList.add('show');
+}
+
+// ── SCRIPT ──
+function generateScript(){
+  showLoading('s');
+  setTimeout(()=>{
+    const niche=document.getElementById('s-niche').value;
+    const platform=document.getElementById('s-platform').value;
+    const dur=document.getElementById('s-dur').value;
+    const topic=document.getElementById('s-topic').value||niche+' secrets';
+    const style=getActiveChip('styleChips');
+    const hooks={
+      'Motivation':"Nobody tells you this about achieving your dreams...",
+      'Horror Story':"They found the footage 3 days after she disappeared...",
+      'Finance & Money':"The rich don't work for money — here's what they actually do:",
+      'AI & Technology':"AI just crossed a line that scientists said would never happen.",
+      'Health & Fitness':"Doctors won't tell you this about your morning routine.",
+      'True Crime':"The police knew who did it. They did nothing.",
+      'Relationship':"If someone does this, they don't love you — they need you.",
+      'Shocking Facts':"This is so disturbing it was removed from textbooks.",
+      'Dark History':"The history books lied to you about this.",
+      'Mindset':"Your thoughts are not yours — here's the science."
+    };
+    const hook=hooks[niche]||"You won't believe what happened next...";
+    const script=`🎬 VIRALX SCRIPT\n━━━━━━━━━━━━━━━━━━━━━\nPlatform: ${platform} | Style: ${style}\nNiche: ${niche} | Duration: ${dur}\nTopic: ${topic}\n\n🪝 HOOK (0:00-0:05)\n"${hook}"\n[VISUAL: Dramatic close-up | Bold text overlay]\n[SOUND: Tension music + impact SFX]\n\n📖 SETUP (0:05-0:20)\n"Most people have no idea this exists. And once you know — you can't unknow it."\n[VISUAL: Relevant B-roll for ${niche}]\n\n🎯 POINT 1\n"Here's what they don't want you to know about ${topic}..."\n→ Bold claim + specific example\n[VISUAL: Evidence footage]\n\n🎯 POINT 2\n"But it gets worse. Because what happened next..."\n→ Build tension, deeper information\n[VISUAL: More intense B-roll]\n\n🎯 POINT 3\n"And here's the proof nobody can deny..."\n→ Specific stat, case study or real event\n\n💥 PLOT TWIST\n"What nobody expected was THIS..."\n→ Most shocking revelation — save best for here\n[SOUND: Impact SFX]\n\n📢 CTA (Final 10s)\n"If this opened your eyes, share it with someone who needs this. Follow for Part 2 — what I reveal next is even more disturbing."\n\n━━━━━━━━━━━━━━━━━━━━━\n🎥 AI VISUAL PROMPTS\n→ "Cinematic dramatic ${niche.toLowerCase()}, dark moody lighting, 4K"\n→ "Close up shocked human face, photorealistic"\n→ "Documentary style footage, authentic grain"\n\n🎙️ VOICE: ElevenLabs → Adam voice → Slightly slow pace\n\n📣 5 TITLE IDEAS\n1. "The ${niche} Secret Nobody Talks About"\n2. "I Discovered Something Disturbing About ${niche}"\n3. "Why Everything You Know About ${niche} Is Wrong"\n4. "The Dark Truth About ${niche} (This Will Shock You)"\n5. "They Tried To Hide This ${niche} Secret For Years"`;
+    const html=makeCard('Complete Script',script,'');
+    document.getElementById('s-results').innerHTML=html;
+    hideLoading('s');
+  },1800);
+}
+
+// ── CAPTIONS ──
+function generateCaptions(){
+  showLoading('c');
+  setTimeout(()=>{
+    const topic=document.getElementById('c-topic').value||'my latest post';
+    const platform=document.getElementById('c-platform').value;
+    const niche=document.getElementById('c-niche').value;
+    const vibe=getActiveChip('vibeChips');
+    const tags={'Instagram':'#lifestyle #viral #trending #fyp #explore #contentcreator #instagram #reels #follow #share',
+      'TikTok':'#fyp #foryou #viral #trending #tiktok #foryoupage #viralvideo #tiktokpakistan #explore #follow',
+      'YouTube':'#youtube #youtuber #subscribe #viral #trending #youtubeshorts #content #creator #video #youtube2026',
+      'Twitter/X':'#trending #viral #twitter #retweet #follow #xtwitter #trending2026',
+      'Facebook':'#facebook #viral #trending #share #follow #facebookreels #pakistan',
+      'LinkedIn':'#linkedin #professional #career #networking #business #growth #success'
+    };
+    const hashtags=tags[platform]||'#viral #trending #fyp';
+    const captions=[
+      {t:'Hook Style',c:`Nobody talks about this... 🤯\n\nEverything changes when you understand ${topic}.\n\nSave this — you'll need it later. 📌\n\n${platform==='Instagram'?'Follow for more →':'Follow for Part 2 👇'}`},
+      {t:'Storytelling',c:`6 months ago I had no idea about ${topic}. 🔥\n\nNow? Everything changed.\n\nOne simple shift in ${niche.toLowerCase()} made all the difference.\n\nDrop a 🔥 if you needed this today!`},
+      {t:'Question Hook',c:`What if ${topic} could change everything? ✨\n\nMost people scroll past this.\nThe ones who stop — they win.\n\nComment YES if you agree! 👇`},
+      {t:'Savage/Bold',c:`${topic}. That's it. That's the post. 😎\n\nIf you get it — you get it.\n\nTag someone who needs this. 👇`},
+      {t:'Urdu Mix 🇵🇰',c:`${topic} ke baad life change ho gayi! 🔥\n\nSach mein yaar, yeh ${niche.toLowerCase()} journey kuch aur hi hai.\n\nFollow karo — aur miss mat karo! 👇`},
+      {t:'CTA Focus',c:`SAVE THIS POST RIGHT NOW! ⚡\n\n${topic} — the thing nobody is talking about.\n\nFull breakdown dropping soon.\n🔔 Turn on notifications!`},
+    ];
+    const html=captions.map(c=>makeCard(c.t,c.c,hashtags)).join('');
+    document.getElementById('c-results').innerHTML=html;
+    hideLoading('c');
+  },1500);
+}
+
+// ── HASHTAGS ──
+function generateHashtags(){
+  showLoading('h');
+  setTimeout(()=>{
+    const topic=document.getElementById('h-topic').value||'content';
+    const platform=document.getElementById('h-platform').value;
+    const strategy=getActiveChip('hashChips');
+    const t=topic.replace(/\s+/g,'').toLowerCase();
+    const sets={
+      big:`#viral #trending #fyp #foryou #explore #${t} #content #creator #follow #share`,
+      medium:`#${t}creator #${t}life #${t}community #${t}tips #${t}daily #${t}goals #${t}motivation #${t}pakistan #${t}2026 #${t}world`,
+      small:`#small${t} #${t}smallcreator #new${t} #${t}beginner #${t}journey #${t}growth #support${t} #${t}network #${t}collab #${t}family`,
+      pk:`#pakistan #pakistani #karachi #lahore #islamabad #desi #pakistanzindabad #pakistaniculture #${t}pakistan #trending`
+    };
+    const result=`MEGA HASHTAG PACK — ${platform.toUpperCase()}\nStrategy: ${strategy}\n\n🔥 BIG HASHTAGS (1M+ posts)\n${sets.big}\n\n🎯 NICHE HASHTAGS (100K-1M posts)\n${sets.medium}\n\n🌱 SMALL CREATOR HASHTAGS (under 100K)\n${sets.small}\n\n🇵🇰 PAKISTAN HASHTAGS\n${sets.pk}\n\n💡 TIP: Use 5-7 from each group for best reach.\nTotal recommended: 20-25 hashtags per post.`;
+    document.getElementById('h-results').innerHTML=makeCard('Hashtag Pack',result,'');
+    hideLoading('h');
+  },1200);
+}
+
+// ── THUMBNAIL ──
+function generateThumbnail(){
+  showLoading('t');
+  setTimeout(()=>{
+    const title=document.getElementById('t-title').value||'My Video Title';
+    const niche=document.getElementById('t-niche').value;
+    const style=getActiveChip('thumbChips');
+    const result=`🖼️ THUMBNAIL CONCEPTS FOR:\n"${title}"\n\n━━━━━━━━━━━━━━━━\nSTYLE: ${style}\n━━━━━━━━━━━━━━━━\n\n🎨 LAYOUT CONCEPT:\n→ Background: Dark/black with dramatic lighting\n→ Left side: Shocked/dramatic face expression\n→ Right side: Bold text overlay\n→ Color accent: Red or yellow for contrast\n\n📝 TEXT IDEAS:\n1. "THEY LIED" (big, red, bold)\n2. "SHOCKING" (yellow, all caps)\n3. "YOU WON'T BELIEVE" (white + arrow)\n4. "THE TRUTH" (dramatic serif font)\n5. "???" (mystery style)\n\n🤖 MIDJOURNEY PROMPT:\n"YouTube thumbnail, ${niche.toLowerCase()} topic, shocked face expression, dramatic lighting, bold red text overlay, dark background, high contrast, cinematic, 16:9"\n\n🎨 CANVA TIPS:\n→ Use template: "YouTube Thumbnail"\n→ Font: Bebas Neue or Impact\n→ Colors: #FF0000 + #FFFFFF + #000000\n→ Size: 1280 x 720px\n→ Add slight glow to text\n\n✅ CTR CHECKLIST:\n□ Face visible and expressive?\n□ Text readable at small size?\n□ High contrast background?\n□ Bright accent color used?\n□ Curiosity gap created?`;
+    document.getElementById('t-results').innerHTML=makeCard('Thumbnail Brief',result,'');
+    hideLoading('t');
+  },1400);
+}
+</script>
+</body>
+</html>
